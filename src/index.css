@@ -1,0 +1,360 @@
+@import '@fontsource/plus-jakarta-sans/400.css';
+@import '@fontsource/plus-jakarta-sans/500.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
+@import '@fontsource/plus-jakarta-sans/800.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-hex: #10b981;
+  --accent-rgb: 16 185 129;
+  --accent-glow: rgba(16, 185, 129, 0.38);
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --accent-contrast: #062118;
+
+  /* Dynamic radius scale (controlled by Appearance tab) */
+  --radius-px: 14px;
+  --radius-sm: calc(var(--radius-px) * 0.55);
+  --radius-md: calc(var(--radius-px) * 0.8);
+  --radius-lg: var(--radius-px);
+  --radius-xl: calc(var(--radius-px) * 1.3);
+
+  /* Surface variables (Glassmorphism defaults) */
+  --ui-blur: 18px;
+  --surface-alpha: 0.6;
+  --panel-bg: rgba(12, 16, 24, var(--surface-alpha));
+  --panel-bg-strong: rgba(10, 14, 21, 0.82);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --panel-highlight: rgba(255, 255, 255, 0.06);
+  --panel-shadow: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Mode: Glassmorphism */
+[data-theme-mode='glass'] {
+  --panel-bg: rgba(12, 16, 24, var(--surface-alpha));
+  --panel-bg-strong: rgba(10, 13, 20, min(0.92, calc(var(--surface-alpha) + 0.22)));
+  --panel-border: rgba(255, 255, 255, 0.11);
+  --panel-shadow: 0 12px 40px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --panel-backdrop: blur(var(--ui-blur)) saturate(140%);
+}
+
+/* Mode: Cyberpunk Neon */
+[data-theme-mode='cyberpunk'] {
+  --panel-bg: rgba(7, 9, 17, min(0.94, calc(var(--surface-alpha) + 0.18)));
+  --panel-bg-strong: rgba(6, 8, 15, 0.94);
+  --panel-border: rgb(var(--accent-rgb) / 0.45);
+  --panel-shadow:
+    0 0 0 1px rgb(var(--accent-rgb) / 0.15),
+    0 0 24px rgb(var(--accent-rgb) / 0.16),
+    inset 0 1px 0 rgb(var(--accent-rgb) / 0.25);
+  --panel-backdrop: blur(calc(var(--ui-blur) * 0.65)) saturate(160%);
+}
+
+/* Mode: Minimalist Matte */
+[data-theme-mode='matte'] {
+  --panel-bg: #131720;
+  --panel-bg-strong: #10141c;
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --panel-backdrop: none;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    background-color: #0b0e14;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+.ui-panel {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: var(--panel-backdrop);
+  -webkit-backdrop-filter: var(--panel-backdrop);
+  border-radius: var(--radius-lg);
+}
+
+.ui-panel-strong {
+  background-color: var(--panel-bg-strong);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: var(--panel-backdrop);
+  -webkit-backdrop-filter: var(--panel-backdrop);
+  border-radius: var(--radius-lg);
+}
+
+.ui-card {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: var(--panel-backdrop);
+  -webkit-backdrop-filter: var(--panel-backdrop);
+  border-radius: var(--radius-md);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.ui-card:hover {
+  border-color: rgb(var(--accent-rgb) / 0.42);
+}
+
+.ui-btn-radius {
+  border-radius: var(--radius-md);
+}
+
+.ui-chip-radius {
+  border-radius: var(--radius-sm);
+}
+
+.accent-glow {
+  box-shadow:
+    0 0 22px rgb(var(--accent-rgb) / 0.38),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.accent-ring {
+  border-color: rgb(var(--accent-rgb) / 0.85) !important;
+  box-shadow:
+    0 0 0 1px rgb(var(--accent-rgb) / 0.35),
+    0 0 20px rgb(var(--accent-rgb) / 0.22);
+}
+
+/* Cyberpunk scanlines subtle overlay */
+[data-theme-mode='cyberpunk'] .cyber-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+[data-theme-mode='cyberpunk'] .ui-title-glow {
+  text-shadow: 0 0 22px rgb(var(--accent-rgb) / 0.45);
+}
+
+/* Thin custom scrollbars */
+.launcher-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+.launcher-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.launcher-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.launcher-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+.launcher-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--accent-rgb) / 0.65);
+}
+
+/* Animated sheen on PLAY button */
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+.play-btn-sheen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.34),
+    transparent
+  );
+  animation: sheenSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.4s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-enter {
+  animation: fadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Custom tactile range sliders */
+input[type='range'].launcher-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].launcher-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+}
+
+input[type='range'].launcher-slider-filled::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type='range'].launcher-slider-filled::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type='range'].launcher-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  width: 20px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid rgb(var(--accent-rgb));
+  box-shadow: 0 0 14px rgb(var(--accent-rgb) / 0.65), 0 2px 6px rgba(0, 0, 0, 0.5);
+  margin-top: -6px;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+input[type='range'].launcher-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type='range'].launcher-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid rgb(var(--accent-rgb));
+  box-shadow: 0 0 14px rgb(var(--accent-rgb) / 0.65), 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Crisp pixelated Minecraft rendering */
+.pixelated {
+  image-rendering: -moz-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* True CSS 3D Skin Viewer animations */
+@keyframes mcWalkLegL {
+  0%, 100% { transform: rotateX(26deg); }
+  50% { transform: rotateX(-26deg); }
+}
+@keyframes mcWalkLegR {
+  0%, 100% { transform: rotateX(-26deg); }
+  50% { transform: rotateX(26deg); }
+}
+@keyframes mcWalkArmL {
+  0%, 100% { transform: rotateX(-28deg); }
+  50% { transform: rotateX(28deg); }
+}
+@keyframes mcWalkArmR {
+  0%, 100% { transform: rotateX(28deg); }
+  50% { transform: rotateX(-28deg); }
+}
+@keyframes mcIdleArmL {
+  0%, 100% { transform: rotateZ(4deg) rotateX(2deg); }
+  50% { transform: rotateZ(7deg) rotateX(-2deg); }
+}
+@keyframes mcIdleArmR {
+  0%, 100% { transform: rotateZ(-4deg) rotateX(-2deg); }
+  50% { transform: rotateZ(-7deg) rotateX(2deg); }
+}
+@keyframes mcWaveArmR {
+  0%, 100% { transform: rotateX(142deg) rotateZ(-16deg); }
+  50% { transform: rotateX(142deg) rotateZ(-38deg); }
+}
+@keyframes mcHeadIdle {
+  0%, 100% { transform: rotateY(-5deg) rotateX(2deg); }
+  50% { transform: rotateY(5deg) rotateX(-2deg); }
+}
+/* Negative rotateX tilts the hanging bottom edge backward (-Z), behind the player */
+@keyframes mcCapeFlutter {
+  0%, 100% { transform: rotateX(-11deg); }
+  50% { transform: rotateX(-22deg); }
+}
+@keyframes mcCapeWalk {
+  0%, 100% { transform: rotateX(-24deg); }
+  50% { transform: rotateX(-38deg); }
+}
+@keyframes mcBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.mc-walk-leg-l { animation: mcWalkLegL 0.85s ease-in-out infinite; }
+.mc-walk-leg-r { animation: mcWalkLegR 0.85s ease-in-out infinite; }
+.mc-walk-arm-l { animation: mcWalkArmL 0.85s ease-in-out infinite; }
+.mc-walk-arm-r { animation: mcWalkArmR 0.85s ease-in-out infinite; }
+.mc-idle-arm-l { animation: mcIdleArmL 3.2s ease-in-out infinite; }
+.mc-idle-arm-r { animation: mcIdleArmR 3.2s ease-in-out infinite; }
+.mc-wave-arm-r { animation: mcWaveArmR 0.7s ease-in-out infinite; }
+.mc-head-idle { animation: mcHeadIdle 4.6s ease-in-out infinite; }
+.mc-cape-idle { animation: mcCapeFlutter 2.8s ease-in-out infinite; }
+.mc-cape-walk { animation: mcCapeWalk 0.85s ease-in-out infinite; }
+.mc-bob { animation: mcBob 0.425s ease-in-out infinite; }
