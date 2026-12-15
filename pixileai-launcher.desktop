@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Pixileai Launcher
+GenericName=Minecraft Launcher
+Comment=Modern customizable Minecraft launcher built for Arch Linux with Tauri v2 & Rust
+Exec=pixileai-launcher %U
+Icon=pixileai-launcher
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=minecraft;launcher;modpack;shaders;fabric;forge;modrinth;
+StartupNotify=true
+StartupWMClass=pixileai-launcher
+X-GNOME-UsesNotifications=true

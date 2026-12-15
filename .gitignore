@@ -1,0 +1,12 @@
+node_modules
+dist
+*.tsbuildinfo
+.DS_Store
+*.local
+
+# Tauri / Rust / Arch makepkg build artifacts
+src-tauri/target
+src-tauri/gen/schemas
+pkg/
+src/pixileai-launcher-build/
+*.pkg.tar.*
